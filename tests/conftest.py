@@ -20,12 +20,18 @@ def pytest_addoption(parser):
     Adds --no-fail-on-missing-data flag to skip tests instead of
     failing when test data is unavailable.
     """
-    parser.addoption(
-        "--no-fail-on-missing-data",
-        action="store_true",
-        default=False,
-        help="Fail tests if test data is missing",
-    )
+    # geoips' conftest adds the same option when both are loaded (e.g. geoips' lint
+    # tests run with --lint-path on this repo).
+    try:
+        parser.addoption(
+            "--no-fail-on-missing-data",
+            action="store_true",
+            default=False,
+            help="Fail tests if test data is missing",
+        )
+    except ValueError as resp:
+        if "already added" not in str(resp):
+            raise
 
 
 @pytest.fixture

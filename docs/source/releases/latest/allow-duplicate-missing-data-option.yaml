@@ -1,0 +1,19 @@
+bug fix:
+- title: 'Allow geoips to register --no-fail-on-missing-data first'
+  description: |
+    The GeoIPS CI lints plugins with geoips' lint tests (``--lint-path``), which
+    loads both geoips' conftest and this one. Both add
+    ``--no-fail-on-missing-data``, so pytest stopped with ``ValueError: option
+    names {'--no-fail-on-missing-data'} already added``. Ignore that error; any
+    other one is still raised.
+  files:
+    added:
+    - 'docs/source/releases/latest/allow-duplicate-missing-data-option.yaml'
+    modified:
+    - 'tests/conftest.py'
+  related-issue:
+    number: 1564
+    repo_url: 'https://github.com/NRLMMD-GEOIPS/geoips/'
+  date:
+    start: 2026-12-15
+    finish: 2026-12-15
